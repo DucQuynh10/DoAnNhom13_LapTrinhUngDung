@@ -1,0 +1,34 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace DOAN
+{
+    /// <summary>
+    /// Interaction logic for TrangChu.xaml
+    /// </summary>
+    public partial class TrangChu : Page
+    {
+        private Frame mainFrame;
+        public TrangChu(Frame frame)
+        {
+            InitializeComponent();
+            mainFrame = frame;
+
+            // ví dụ: mặc định load trang SinhVien
+            mainFrame.Navigate(new SinhVienPage());
+        }
+    }
+}
+    

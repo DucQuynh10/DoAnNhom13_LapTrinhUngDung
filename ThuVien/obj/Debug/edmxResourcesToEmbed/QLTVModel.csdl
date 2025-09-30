@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Database1Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="DocGia">
+    <Key>
+      <PropertyRef Name="MaDocGia" />
+    </Key>
+    <Property Name="MaDocGia" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="HoTen" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="SDT" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="DiaChi" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="MuonTras" Relationship="Self.FK__MuonTra__MaDocGi__3E52440B" FromRole="DocGia" ToRole="MuonTra" />
+  </EntityType>
+  <EntityType Name="MuonTra">
+    <Key>
+      <PropertyRef Name="MaMuonTra" />
+    </Key>
+    <Property Name="MaMuonTra" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MaDocGia" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="MaSach" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="NgayMuon" Type="DateTime" Precision="0" />
+    <Property Name="NgayTra" Type="DateTime" Precision="0" />
+    <NavigationProperty Name="DocGia" Relationship="Self.FK__MuonTra__MaDocGi__3E52440B" FromRole="MuonTra" ToRole="DocGia" />
+    <NavigationProperty Name="Sach" Relationship="Self.FK__MuonTra__MaSach__3F466844" FromRole="MuonTra" ToRole="Sach" />
+  </EntityType>
+  <EntityType Name="Sach">
+    <Key>
+      <PropertyRef Name="MaSach" />
+    </Key>
+    <Property Name="MaSach" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="TenSach" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="TacGia" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="TheLoai" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="SoLuong" Type="Int32" />
+    <NavigationProperty Name="MuonTras" Relationship="Self.FK__MuonTra__MaSach__3F466844" FromRole="Sach" ToRole="MuonTra" />
+  </EntityType>
+  <Association Name="FK__MuonTra__MaDocGi__3E52440B">
+    <End Role="DocGia" Type="Self.DocGia" Multiplicity="0..1" />
+    <End Role="MuonTra" Type="Self.MuonTra" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DocGia">
+        <PropertyRef Name="MaDocGia" />
+      </Principal>
+      <Dependent Role="MuonTra">
+        <PropertyRef Name="MaDocGia" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__MuonTra__MaSach__3F466844">
+    <End Role="Sach" Type="Self.Sach" Multiplicity="0..1" />
+    <End Role="MuonTra" Type="Self.MuonTra" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Sach">
+        <PropertyRef Name="MaSach" />
+      </Principal>
+      <Dependent Role="MuonTra">
+        <PropertyRef Name="MaSach" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Database1Entities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="DocGias" EntityType="Self.DocGia" />
+    <EntitySet Name="MuonTras" EntityType="Self.MuonTra" />
+    <EntitySet Name="Saches" EntityType="Self.Sach" />
+    <AssociationSet Name="FK__MuonTra__MaDocGi__3E52440B" Association="Self.FK__MuonTra__MaDocGi__3E52440B">
+      <End Role="DocGia" EntitySet="DocGias" />
+      <End Role="MuonTra" EntitySet="MuonTras" />
+    </AssociationSet>
+    <AssociationSet Name="FK__MuonTra__MaSach__3F466844" Association="Self.FK__MuonTra__MaSach__3F466844">
+      <End Role="Sach" EntitySet="Saches" />
+      <End Role="MuonTra" EntitySet="MuonTras" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
